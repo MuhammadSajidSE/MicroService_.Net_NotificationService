@@ -16,13 +16,13 @@ namespace NotificationService.Controllers
         {
             orderinterface = _orderinterface;
         }
-        [HttpPost]
+        [HttpPost("AddNotification")]
         public async Task<CommonReturn> InsertNotification(NotificationDTO userDTO)
         {
             var data = await orderinterface.AddNotification(userDTO);
             return data;
         }
-        [HttpGet("AllUser")]
+        [HttpGet("AllNotification")]
         public async Task<CommonReturn> GetAllNotification ()
         {
             var data = await orderinterface.GetAllNotification();

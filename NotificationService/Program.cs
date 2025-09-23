@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using NotificationService.Common_Repository;
 using NotificationService.Database_Context;
+using NotificationService.Service;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -17,6 +18,25 @@ builder.Services.AddDbContext<DatabaseContext>(options =>
 
 
 builder.Services.AddTransient(typeof(CommonRepoInterface<,>), typeof(CommonRepoImplementation<,>));
+builder.WebHost.UseUrls("https://localhost:5005");
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AllowAll",
+        policy =>
+        {
+            policy
+                .AllowAnyOrigin()   // allow requests from any domain/port
+                .AllowAnyHeader()   // allow any HTTP headers
+                .AllowAnyMethod();  // allow GET, POST, PUT, DELETE, etc.
+        });
+});
+builder.Services.AddHttpClient<PaymentService>()
+    .ConfigurePrimaryHttpMessageHandler(() =>
+        new HttpClientHandler
+        {
+            ServerCertificateCustomValidationCallback = HttpClientHandler.DangerousAcceptAnyServerCertificateValidator
+        });
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
